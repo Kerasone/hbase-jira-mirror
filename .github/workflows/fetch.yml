@@ -31,9 +31,9 @@ jobs:
           curl -sfG "https://issues.apache.org/jira/rest/api/2/search" \
             -H "User-Agent: $UA" \
             -H "Accept: application/json" \
-            --data-urlencode 'jql=project=HBASE AND issuetype=Bug AND priority in (Blocker,Critical) AND status != Closed ORDER BY created DESC' \
+            --data-urlencode 'jql=project=HBASE AND issuetype=Bug AND priority in (Blocker,Critical) AND resolution = EMPTY ORDER BY created DESC' \
             --data-urlencode 'maxResults=200' \
-            --data-urlencode 'fields=summary,priority,status,versions,fixVersions,components,created,assignee' \
+            --data-urlencode 'fields=summary,priority,status,resolution,versions,fixVersions,components,created,assignee' \
             -o jira/hbase_bugs_high.json          
 
       - name: Validate JSON
